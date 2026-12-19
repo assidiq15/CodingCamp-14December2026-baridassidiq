@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6fb">
+  <meta name="description" content="Dayflow — ruang pribadi untuk mengatur fokus, tugas, dan rutinitas harian.">
+  <title>Dayflow — Your Daily Space</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Dayflow home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M16 3.5 27.5 10v12L16 28.5 4.5 22V10L16 3.5Z" stroke="currentColor" stroke-width="1.8"/><path d="M11 18.2c2.6-5.1 6.2-6.8 10-5.9-1.1 4.5-4.7 8.1-10 8.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="brand-copy"><strong>dayflow</strong><small>YOUR DAILY SPACE</small></span>
+      </a>
+
+      <div class="topbar-right">
+        <div class="today-chip"><span class="status-dot"></span><span id="topbar-date">Today</span></div>
+        <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="Aktifkan dark mode" title="Ganti tema">
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.2 15.2A8.6 8.6 0 0 1 8.8 3.8 8.7 8.7 0 1 0 20.2 15.2Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="avatar" id="avatar-initials" aria-label="Profil">F</div>
+      </div>
+    </header>
+
+    <main id="home">
+      <section class="welcome-row" aria-labelledby="greeting-title">
+        <div class="welcome-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> A LITTLE SPACE FOR BIG THINGS</p>
+          <h1 id="greeting-title">Good morning, <span id="greeting-name">friend</span><span class="wave" aria-hidden="true">✦</span></h1>
+          <p class="welcome-subtitle">Satu langkah kecil hari ini bisa jadi awal dari hal besar.</p>
+        </div>
+        <button class="edit-name-button" id="edit-name-button" type="button">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m14.5 6.5 3 3M4 20l4.4-.9L19 8.5a2.12 2.12 0 0 0-3-3L5.4 16.1 4 20Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Edit name
+        </button>
+      </section>
+
+      <section class="dashboard-grid" aria-label="Dashboard harian">
+        <div class="main-column">
+          <article class="clock-card">
+            <div class="clock-card-content">
+              <div>
+                <p class="card-kicker">YOUR LOCAL TIME</p>
+                <div class="digital-clock" id="digital-clock" aria-live="off">09:41<span>:00</span></div>
+                <p class="full-date" id="full-date">Saturday, 19 December 2026</p>
+              </div>
+              <div class="clock-orbit" aria-hidden="true">
+                <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+                <div class="orbit-core"><span></span></div>
+                <i class="orbit-star star-one">✦</i><i class="orbit-star star-two">✧</i>
+              </div>
+            </div>
+            <div class="clock-footer"><span class="clock-footer-dot"></span> Make room for what matters.</div>
+          </article>
+
+          <article class="panel tasks-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="card-kicker">MAKE IT HAPPEN</p>
+                <h2>Today's tasks <span class="heading-sparkle">✳</span></h2>
+                <p class="panel-subtitle">Keep your plans clear and your mind lighter.</p>
+              </div>
+              <div class="task-counter"><strong id="task-count">0</strong><span>tasks</span></div>
+            </div>
+
+            <form class="task-form" id="task-form">
+              <label class="sr-only" for="task-input">Tulis tugas baru</label>
+              <span class="input-plus" aria-hidden="true">＋</span>
+              <input id="task-input" type="text" maxlength="100" placeholder="What needs to get done?" autocomplete="off" required>
+              <button class="add-task-button" type="submit"><span>Add task</span><span aria-hidden="true">↗</span></button>
+            </form>
+            <p class="form-feedback" id="task-feedback" role="status" aria-live="polite"></p>
+
+            <div class="task-progress-row">
+              <span id="progress-label">Your progress</span>
+              <strong id="progress-percent">0%</strong>
+            </div>
+            <div class="progress-track" role="progressbar" aria-label="Progress tugas" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="task-progress"><span id="progress-fill"></span></div>
+
+            <div class="task-list" id="task-list" aria-live="polite">
+              <div class="empty-state" id="empty-state">
+                <span class="empty-icon">✦</span>
+                <strong>Your day is a blank canvas.</strong>
+                <span>Add a task and make it count.</span>
+              </div>
+            </div>
+            <div class="tasks-footer"><span><span class="footer-dot"></span> Saved automatically</span><span id="remaining-count">Nothing pending</span></div>
+          </article>
+        </div>
+
+        <aside class="side-column">
+          <article class="panel focus-panel">
+            <div class="panel-heading compact-heading">
+              <div><p class="card-kicker">DEEP WORK SESSION</p><h2>Focus time <span class="focus-flower">✳</span></h2></div>
+              <span class="pill-label">POMODORO</span>
+            </div>
+            <p class="focus-description">One thing at a time. You've got this.</p>
+
+            <div class="timer-wrap">
+              <svg class="timer-ring" viewBox="0 0 220 220" role="img" aria-label="Progress timer">
+                <circle class="timer-ring-bg" cx="110" cy="110" r="96"></circle>
+                <circle class="timer-ring-progress" id="timer-ring-progress" cx="110" cy="110" r="96"></circle>
+              </svg>
+              <div class="timer-center"><span class="timer-label" id="timer-label">READY WHEN YOU ARE</span><strong id="timer-display">25:00</strong><span class="timer-mode" id="timer-mode">Focus session</span></div>
+            </div>
+            <div class="timer-controls">
+              <button class="timer-button primary" id="timer-start" type="button"><span class="play-symbol">▶</span> Start</button>
+              <button class="timer-button" id="timer-stop" type="button" disabled><span class="stop-symbol">Ⅱ</span> Stop</button>
+              <button class="timer-reset" id="timer-reset" type="button" aria-label="Reset timer" title="Reset timer"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 11a8.5 8.5 0 1 1 .8 4.2M3.5 4.5V11h6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </div>
+            <div class="focus-tip"><span>✦</span><span>Tip: Put your phone away and enjoy the flow.</span></div>
+          </article>
+
+          <article class="panel links-panel">
+            <div class="panel-heading compact-heading links-heading">
+              <div><p class="card-kicker">YOUR DIGITAL SHORTCUTS</p><h2>Quick links <span class="link-sparkle">↗</span></h2></div>
+              <button class="add-link-icon" id="add-link-toggle" type="button" aria-label="Tambah quick link" title="Tambah quick link">＋</button>
+            </div>
+            <p class="panel-subtitle">Your favorite corners of the internet.</p>
+            <form class="quick-link-form" id="quick-link-form" hidden>
+              <label class="sr-only" for="link-name">Nama link</label>
+              <input id="link-name" type="text" maxlength="20" placeholder="Name (e.g. Notion)" required>
+              <label class="sr-only" for="link-url">URL website</label>
+              <input id="link-url" type="url" placeholder="https://example.com" required>
+              <div class="quick-form-actions"><button type="button" class="cancel-link" id="cancel-link">Cancel</button><button type="submit" class="save-link">Save link</button></div>
+            </form>
+            <div class="quick-links-grid" id="quick-links-list"></div>
+            <p class="links-note"><span>↳</span> Links are saved on this device.</p>
+          </article>
+
+          <div class="quote-card">
+            <span class="quote-mark">“</span>
+            <p>Small steps every day add up to <em>big changes.</em></p>
+            <span class="quote-caption">A NOTE TO YOUR FUTURE SELF</span>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="page-footer"><span>MADE FOR YOUR EVERYDAY MOMENTS</span><span>DAYFLOW <span class="footer-heart">✳</span> KEEP YOUR FLOW</span></footer>
+  </div>
+
+  <dialog class="name-dialog" id="name-dialog" aria-labelledby="name-dialog-title">
+    <form method="dialog" id="name-form">
+      <button class="dialog-close" type="button" id="close-name-dialog" aria-label="Tutup">×</button>
+      <span class="dialog-icon">✦</span>
+      <p class="card-kicker">MAKE THIS SPACE YOURS</p>
+      <h2 id="name-dialog-title">What should we call you?</h2>
+      <p class="dialog-description">Your dashboard, your name. You can change it anytime.</p>
+      <label for="name-input">Your name</label>
+      <input id="name-input" type="text" maxlength="24" placeholder="Enter your name" autocomplete="given-name" required>
+      <div class="dialog-actions"><button class="dialog-cancel" type="button" id="cancel-name">Cancel</button><button class="dialog-save" type="submit">Save name <span>↗</span></button></div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
